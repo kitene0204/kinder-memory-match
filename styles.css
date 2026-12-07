@@ -5,7 +5,10 @@
  */
 
 :root {
-  --font-display: 'KOTRAHOPE', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  /* 눈누 무료 글꼴 3종 역할별 배치 (단일 굵기 400) */
+  --font-title: 'MaplestoryOTFBold', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-ui: 'CookieRun-Regular', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-cheer: 'KOTRAHOPE', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --font-body: 'Noto Sans KR', sans-serif;
 
   /* 솜사탕 팔레트 핵심 색상 변수 */
@@ -59,18 +62,24 @@ body {
   transition: background 0.45s ease;
 }
 
-/* 코트라 희망체는 단일 굵기(400) 글꼴이므로 브라우저의 임의 굵기 뭉개짐을 방지합니다. */
-h1,
+/* 3가지 글꼴 모두 단일 굵기(400)이므로 브라우저의 임의 굵기 뭉개짐을 방지합니다. */
+h1 {
+  font-family: var(--font-title);
+  font-weight: 400;
+}
+
 h2,
 h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-weight: 400;
 }
 
 .home-badge,
 .home-title,
+.home-subtitle,
 .section-label,
 .theme-card-name,
+.theme-card-desc,
 .theme-selected-mark,
 .option-pill strong,
 .start-btn,
@@ -87,6 +96,7 @@ h3 {
 .card-label,
 .cheer-toast,
 .win-title,
+.win-desc,
 .win-stat-chip,
 .win-stat-chip strong,
 .win-btn {
@@ -136,15 +146,15 @@ h3 {
   background: var(--color-sub);
   border: 2px solid var(--color-white);
   box-shadow: 0 4px 12px rgba(47, 51, 102, 0.1);
-  font-family: var(--font-display);
-  font-size: clamp(0.9rem, 1.4vw, 1.1rem);
+  font-family: var(--font-cheer);
+  font-size: clamp(0.95rem, 1.45vw, 1.15rem);
   color: var(--color-ink);
   margin-bottom: 6px;
 }
 
 .home-title {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-title);
   font-size: clamp(1.8rem, 3.8vw, 3rem);
   line-height: 1.15;
   color: var(--color-ink);
@@ -153,8 +163,9 @@ h3 {
 
 .home-subtitle {
   margin: 4px 0 0;
-  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
-  font-weight: 700;
+  font-family: var(--font-cheer);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 400;
   color: var(--color-ink-sub);
 }
 
@@ -171,7 +182,7 @@ h3 {
 
 .section-label {
   margin: 0 0 8px;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: clamp(1.05rem, 1.6vw, 1.3rem);
   color: var(--color-ink);
   display: flex;
@@ -240,16 +251,17 @@ h3 {
 }
 
 .theme-card-name {
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: clamp(1.15rem, 1.8vw, 1.45rem);
   color: var(--color-ink);
   margin-bottom: 2px;
 }
 
 .theme-card-desc {
-  font-size: clamp(0.8rem, 1.1vw, 0.95rem);
+  font-family: var(--font-cheer);
+  font-size: clamp(0.88rem, 1.2vw, 1.04rem);
   color: var(--color-ink-sub);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.35;
 }
 
@@ -261,7 +273,7 @@ h3 {
   border-radius: 999px;
   background: var(--theme-accent, var(--color-deep-dark));
   color: var(--color-white);
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: 0.85rem;
   opacity: 0;
   transform: scale(0.85);
@@ -316,7 +328,7 @@ h3 {
 }
 
 .option-pill strong {
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: clamp(1rem, 1.4vw, 1.2rem);
 }
 
@@ -353,7 +365,7 @@ h3 {
   border: 4px solid var(--color-white);
   background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-deep) 100%);
   color: var(--color-ink);
-  font-family: var(--font-display);
+  font-family: var(--font-title);
   font-size: clamp(1.35rem, 2.2vw, 1.8rem);
   box-shadow: var(--shadow-accent);
   cursor: pointer;
@@ -408,7 +420,7 @@ h3 {
   border: 3px solid var(--color-sub);
   background: var(--color-surface);
   color: var(--color-ink);
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: clamp(0.9rem, 1.25vw, 1.08rem);
   box-shadow: 0 6px 14px rgba(47, 51, 102, 0.1);
   cursor: pointer;
@@ -447,7 +459,7 @@ h3 {
   border-radius: 999px;
   background: var(--color-surface);
   border: 3px solid var(--color-deep);
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: clamp(0.95rem, 1.35vw, 1.15rem);
   color: var(--color-ink);
   box-shadow: 0 6px 14px rgba(47, 51, 102, 0.1);
@@ -466,7 +478,7 @@ h3 {
   border-radius: 999px;
   background: var(--color-surface);
   border: 3px solid var(--color-white);
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: clamp(0.95rem, 1.35vw, 1.15rem);
   color: var(--color-ink);
   box-shadow: 0 6px 14px rgba(47, 51, 102, 0.1);
@@ -484,7 +496,7 @@ h3 {
   border-radius: 999px;
   background: var(--color-surface-soft);
   border: 3px solid var(--color-white);
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: clamp(0.95rem, 1.35vw, 1.15rem);
   color: var(--color-ink);
   box-shadow: 0 6px 14px rgba(47, 51, 102, 0.1);
@@ -512,7 +524,7 @@ h3 {
   padding: 6px 14px;
   border-radius: 999px;
   color: var(--color-white);
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: clamp(0.95rem, 1.3vw, 1.12rem);
   white-space: nowrap;
 }
@@ -617,7 +629,7 @@ h3 {
   border-radius: 999px;
   background: var(--color-surface);
   color: var(--color-ink);
-  font-family: var(--font-display);
+  font-family: var(--font-title);
   font-size: clamp(1.5rem, 2.8vw, 2.4rem);
   box-shadow: 0 6px 14px rgba(47, 51, 102, 0.16);
 }
@@ -637,7 +649,7 @@ h3 {
   padding: 2px 8px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.82);
-  font-family: var(--font-display);
+  font-family: var(--font-cheer);
   font-size: clamp(0.75rem, 1vw, 0.95rem);
   color: var(--color-ink);
 }
@@ -659,7 +671,7 @@ h3 {
   border-radius: 999px;
   background: var(--color-muted-bg);
   color: var(--color-ink-sub);
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: clamp(0.75rem, 1vw, 0.95rem);
 }
 
@@ -700,7 +712,7 @@ h3 {
 }
 
 .card-label {
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: clamp(1rem, 2.1vh, 1.55rem);
   color: var(--color-ink);
   line-height: 1.1;
@@ -738,8 +750,8 @@ h3 {
   border-radius: 999px;
   background: var(--color-ink);
   color: var(--color-white);
-  font-family: var(--font-display);
-  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  font-family: var(--font-cheer);
+  font-size: clamp(1.05rem, 1.7vw, 1.45rem);
   box-shadow: 0 12px 28px rgba(47, 51, 102, 0.25);
   opacity: 0;
   pointer-events: none;
@@ -807,16 +819,17 @@ h3 {
 
 .win-title {
   margin: 0 0 8px;
-  font-family: var(--font-display);
+  font-family: var(--font-title);
   font-size: clamp(1.5rem, 2.5vw, 2.1rem);
   color: var(--color-ink);
 }
 
 .win-desc {
   margin: 0 0 18px;
-  font-size: 1.05rem;
+  font-family: var(--font-cheer);
+  font-size: 1.15rem;
   color: var(--color-ink-sub);
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .win-summary {
@@ -831,7 +844,7 @@ h3 {
   padding: 10px 18px;
   border-radius: 18px;
   background: var(--color-bg);
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: 1.15rem;
   color: var(--color-ink);
 }
@@ -857,7 +870,7 @@ h3 {
   padding: 13px 24px;
   border-radius: 999px;
   border: none;
-  font-family: var(--font-display);
+  font-family: var(--font-title);
   font-size: 1.15rem;
   cursor: pointer;
   transition: transform 0.14s ease;
