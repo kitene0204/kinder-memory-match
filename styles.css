@@ -5,7 +5,7 @@
  */
 
 :root {
-  --font-display: 'Jua', 'Noto Sans KR', sans-serif;
+  --font-display: 'MaplestoryOTFBold', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --font-body: 'Noto Sans KR', sans-serif;
 
   /* 솜사탕 팔레트 핵심 색상 변수 */
@@ -57,6 +57,40 @@ body {
   color: var(--color-ink);
   background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-sub) 55%, var(--color-accent) 100%);
   transition: background 0.45s ease;
+}
+
+/* 메이플스토리체는 단일 굵기(400) 글꼴이므로 브라우저의 임의 굵기 뭉개짐을 방지합니다. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.home-badge,
+.home-title,
+.section-label,
+.theme-card-name,
+.theme-selected-mark,
+.option-pill strong,
+.start-btn,
+.hud-btn,
+.hud-theme-badge,
+.stat-chip,
+.stat-chip strong,
+.team-chip,
+.team-chip strong,
+.turn-banner,
+.card-number-badge,
+.card-back-hint,
+.card-front-number,
+.card-label,
+.cheer-toast,
+.win-title,
+.win-stat-chip,
+.win-stat-chip strong,
+.win-btn {
+  font-weight: 400;
 }
 
 .hidden {
