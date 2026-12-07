@@ -1,14 +1,39 @@
 /**
  * js/sound.js
- * 별도의 mp3 파일 없이 브라우저의 Web Audio 기능으로 귀여운 효과음을 만들고,
- * 한국어 음성 읽기(TTS)로 카드 이름을 읽어주는 모듈입니다.
+ * 1) 별도의 mp3 없이 브라우저의 Web Audio 기능으로 귀여운 효과음을 만듭니다.
+ * 2) 미리 생성한 귀여운 AI 여학생 목소리 MP3(./audio/words/, ./audio/phrases/)를 재생하며,
+ *    파일을 불러올 수 없을 때는 브라우저의 여성 한국어 음성(TTS)으로 자동 폴백합니다.
  */
+
+const MALE_VOICE_KEYWORDS = ['injoon', 'hyunsu', 'bongjin', 'gookmin', 'male', '남성'];
+const FEMALE_VOICE_PRIORITY = [
+  'seohyeon',
+  'sunhi',
+  'jimin',
+  'yujin',
+  'yuna',
+  'google',
+  'heami',
+  'sora',
+  'female',
+  '여성'
+];
 
 class SoundManager {
   constructor() {
     this.ctx = null;
     this.soundEnabled = true; // 효과음 켜짐/꺼짐
     this.ttsEnabled = true;   // 음성 읽기 켜짐/꺼짐
+
+    this.currentAudio = null; // 현재 재생 중인 MP3 오디오 객체
+    this.playToken = 0;       // 연속 클릭 시 이전 오디오 재생 큐를 취소하기 위한 토큰
+    this.cachedVoice = null;  // 폴백용 브라우저 여성 음성 캐시
+
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.addEventListener?.('voiceschanged', () => {
+        this.cachedVoice = this.pickCuteFemaleVoice();
+      });
+    }
   }
 
   /**
@@ -105,33 +130,143 @@ class SoundManager {
   }
 
   /**
-   * 한국어 음성으로 카드 이름을 또박또박 읽어주는 함수입니다.
-   * @param {string} text 읽어줄 문장 (예: "강아지", "딸기! 짝꿍 찾았어요!")
+   * MP3 파일 배열을 순서대로 재생합니다.
+   * 파일 로드나 재생에 실패하면 브라우저 여성 음성(TTS)으로 자동 폴백합니다.
    */
-  speakKorean(text) {
+  playAudioSequence(urls, fallbackText = '') {
+    if (!this.ttsEnabled) return;
+    this.stopSpeech();
+
+    const token = ++this.playToken;
+    let index = 0;
+
+    const playNext = () => {
+      if (token !== this.playToken || !this.ttsEnabled) return;
+      if (index >= urls.length) {
+        this.currentAudio = null;
+        return;
+      }
+
+      const url = urls[index];
+      index += 1;
+
+      const audio = new Audio(url);
+      audio.volume = 1;
+      this.currentAudio = audio;
+
+      audio.addEventListener('ended', () => {
+        if (token === this.playToken) {
+          playNext();
+        }
+      });
+
+      audio.addEventListener('error', () => {
+        if (token === this.playToken) {
+          this.currentAudio = null;
+          this.speakFallbackKorean(fallbackText);
+        }
+      });
+
+      audio.play().catch(() => {
+        if (token === this.playToken) {
+          this.currentAudio = null;
+          this.speakFallbackKorean(fallbackText);
+        }
+      });
+    };
+
+    playNext();
+  }
+
+  /** 카드 그림 이름 1개를 귀여운 AI 여학생 목소리로 읽어줍니다. */
+  speakWord(itemId, fallbackName) {
+    if (!itemId) {
+      this.speakFallbackKorean(fallbackName);
+      return;
+    }
+    this.playAudioSequence([`./audio/words/${itemId}.mp3`], fallbackName);
+  }
+
+  /** 짝 맞추기 성공 시 그림 이름 + 축하 멘트를 이어서 들려줍니다. */
+  speakMatch(itemId, itemName) {
+    const fallbackText = `${itemName}! 짝꿍 찾았어요!`;
+    this.playAudioSequence(
+      [`./audio/words/${itemId}.mp3`, './audio/phrases/match.mp3'],
+      fallbackText
+    );
+  }
+
+  /** 음성 ON·승리 축하 멘트를 귀여운 AI 여학생 목소리로 들려줍니다. */
+  speakPhrase(phraseKey, fallbackText) {
+    this.playAudioSequence([`./audio/phrases/${phraseKey}.mp3`], fallbackText);
+  }
+
+  /**
+   * 브라우저 내장 한국어 음성 중 남성 음성을 제외하고
+   * 가장 밝고 귀여운 여성/여학생 음성을 골라줍니다. (폴백용)
+   */
+  pickCuteFemaleVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices();
+    const koVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('ko'));
+    if (koVoices.length === 0) return null;
+
+    const nonMale = koVoices.filter((v) => {
+      const name = v.name.toLowerCase();
+      return !MALE_VOICE_KEYWORDS.some((kw) => name.includes(kw));
+    });
+    const pool = nonMale.length > 0 ? nonMale : koVoices;
+
+    for (const kw of FEMALE_VOICE_PRIORITY) {
+      const matched = pool.find((v) => v.name.toLowerCase().includes(kw));
+      if (matched) return matched;
+    }
+    return pool[0];
+  }
+
+  /** MP3를 못 쓰는 환경에서 브라우저 여성 음성으로 또박또박 읽어주는 폴백 함수입니다. */
+  speakFallbackKorean(text) {
     if (!this.ttsEnabled || !('speechSynthesis' in window) || !text) return;
     try {
-      // 이전에 읽고 있던 음성이 겹치지 않게 취소하고 새로 읽습니다.
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = 'ko-KR';
-      utter.rate = 0.96;  // 아이들이 듣기 좋은 약간 차분한 속도
-      utter.pitch = 1.08; // 밝고 친근한 목소리 톤
+
+      const voice = this.cachedVoice || this.pickCuteFemaleVoice();
+      if (voice) {
+        this.cachedVoice = voice;
+        utter.voice = voice;
+      }
+
+      const voiceName = (voice?.name || '').toLowerCase();
+      const isNatural = voiceName.includes('natural') || voiceName.includes('online');
+      utter.rate = isNatural ? 1.04 : 1.05;
+      utter.pitch = isNatural ? 1.14 : 1.28;
       utter.volume = 1;
 
-      const voices = window.speechSynthesis.getVoices();
-      const koVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('ko'));
-      if (koVoice) {
-        utter.voice = koVoice;
-      }
       window.speechSynthesis.speak(utter);
     } catch {
       // 일부 브라우저에서 음성 합성 권한이 없어도 게임은 정상 진행되도록 무시합니다.
     }
   }
 
-  /** 진행 중인 음성을 멈춥니다. */
+  /** 기존 호출 호환용 별칭 */
+  speakKorean(text) {
+    this.speakFallbackKorean(text);
+  }
+
+  /** 진행 중인 MP3와 음성을 모두 멈춥니다. */
   stopSpeech() {
+    this.playToken += 1;
+    if (this.currentAudio) {
+      try {
+        this.currentAudio.pause();
+        this.currentAudio.currentTime = 0;
+      } catch {
+        // 무시
+      }
+      this.currentAudio = null;
+    }
     if ('speechSynthesis' in window) {
       try {
         window.speechSynthesis.cancel();

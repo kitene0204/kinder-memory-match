@@ -332,7 +332,7 @@ function handleCardTap(index) {
 
   // 첫 번째 카드만 연 상태라면 그림 이름을 읽어주고 두 번째 카드를 기다립니다.
   if (state.flippedIndices.length === 1) {
-    soundManager.speakKorean(card.name);
+    soundManager.speakWord(card.itemId, card.name);
     return;
   }
 
@@ -373,7 +373,7 @@ function handleCardTap(index) {
         ? `${state.currentTeam === 'blue' ? '💙 파랑팀' : '💖 분홍팀'} 짝꿍 찾았다! 한 번 더!`
         : `딩동댕! ${secondCard.emoji} ${secondCard.name} 짝꿍 찾았어요!`;
     showCheerToast(cheerMsg, 'good');
-    soundManager.speakKorean(`${secondCard.name}! 짝꿍 찾았어요!`);
+    soundManager.speakMatch(secondCard.itemId, secondCard.name);
 
     state.flippedIndices = [];
     state.isLocked = false;
@@ -386,7 +386,7 @@ function handleCardTap(index) {
   } else {
     // 서로 다른 그림일 때: 0.95초 동안 아이들이 그림을 기억할 시간을 준 뒤 다시 덮습니다.
     state.combo = 0;
-    soundManager.speakKorean(secondCard.name);
+    soundManager.speakWord(secondCard.itemId, secondCard.name);
     updateHud();
 
     state.mismatchTimerId = setTimeout(() => {
@@ -460,24 +460,24 @@ function finishGame() {
       <div class="win-stat-chip">⭐ 찾은 짝 <strong>${diff.pairs}쌍</strong></div>
       <div class="win-stat-chip">🖐️ 뒤집은 횟수 <strong>${state.moves}번</strong></div>
     `;
-    soundManager.speakKorean('와! 모든 짝꿍을 다 찾았어요! 정말 최고예요!');
+    soundManager.speakPhrase('win_coop', '와! 모든 짝꿍을 다 찾았어요! 정말 최고예요!');
   } else {
     const { blue, pink } = state.scores;
     if (blue > pink) {
       el.winEmoji.textContent = '🏆';
       el.winTitle.textContent = '💙 파랑팀 승리!';
       el.winDesc.textContent = '파랑팀도 분홍팀도 끝까지 정말 잘했어요!';
-      soundManager.speakKorean('와! 파랑팀이 이겼어요! 모두 정말 잘했어요!');
+      soundManager.speakPhrase('win_blue', '와! 파랑팀이 이겼어요! 모두 정말 잘했어요!');
     } else if (pink > blue) {
       el.winEmoji.textContent = '🏆';
       el.winTitle.textContent = '💖 분홍팀 승리!';
       el.winDesc.textContent = '분홍팀도 파랑팀도 끝까지 정말 잘했어요!';
-      soundManager.speakKorean('와! 분홍팀이 이겼어요! 모두 정말 잘했어요!');
+      soundManager.speakPhrase('win_pink', '와! 분홍팀이 이겼어요! 모두 정말 잘했어요!');
     } else {
       el.winEmoji.textContent = '🤝';
       el.winTitle.textContent = '사이좋은 무승부!';
       el.winDesc.textContent = '파랑팀과 분홍팀 모두 똑같이 잘 맞췄어요!';
-      soundManager.speakKorean('사이좋은 무승부예요! 모두 최고예요!');
+      soundManager.speakPhrase('win_draw', '사이좋은 무승부예요! 모두 최고예요!');
     }
     el.winSummary.innerHTML = `
       <div class="win-stat-chip team-blue">💙 파랑팀 <strong>${blue}점</strong></div>
@@ -542,7 +542,7 @@ function bindEvents() {
       soundManager.stopSpeech();
     } else {
       soundManager.playClick();
-      soundManager.speakKorean('음성 읽기가 켜졌어요');
+      soundManager.speakPhrase('tts_on', '귀여운 목소리가 켜졌어요!');
     }
     updateHud();
   });
