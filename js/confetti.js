@@ -4,7 +4,7 @@
  * 화면 위에 반짝이는 색종이와 별이 팡! 터지도록 그려주는 모듈입니다.
  */
 
-const COLORS = ['#fb7185', '#fbbf24', '#34d399', '#38bdf8', '#a78bfa', '#f472b6'];
+const COLORS = ['#FFD6E0', '#FFEFCF', '#C1E7E3', '#B8C0FF', '#F497B6', '#7CCFC6', '#8E98F5'];
 
 class ConfettiManager {
   constructor() {
