@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7" />
+      <stop offset="50%" stop-color="#fde68a" />
+      <stop offset="100%" stop-color="#bae6fd" />
+    </linearGradient>
+    <linearGradient id="cardLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb7185" />
+      <stop offset="100%" stop-color="#f97316" />
+    </linearGradient>
+    <linearGradient id="cardRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+  </defs>
+
+  <!-- 둥근 배경 -->
+  <rect width="512" height="512" rx="116" fill="url(#bgGrad)" />
+
+  <!-- 뒷면 카드 (왼쪽 기울임) -->
+  <g transform="translate(192 258) rotate(-13)">
+    <rect x="-105" y="-138" width="210" height="276" rx="34" fill="url(#cardLeft)" stroke="#ffffff" stroke-width="14" />
+    <circle cx="0" cy="0" r="46" fill="#ffffff" fill-opacity="0.92" />
+    <path d="M0-28 L9-9 L30-6 L14 8 L18 29 L0 19 L-18 29 L-14 8 L-30-6 L-9-9 Z" fill="#f59e0b" />
+  </g>
+
+  <!-- 앞면 카드 (오른쪽 기울임) -->
+  <g transform="translate(316 258) rotate(11)">
+    <rect x="-105" y="-138" width="210" height="276" rx="34" fill="#ffffff" stroke="url(#cardRight)" stroke-width="14" />
+    <circle cx="0" cy="-14" r="56" fill="#fef3c7" />
+    <!-- 귀여운 웃는 얼굴/별 포인트 -->
+    <circle cx="-18" cy="-22" r="8" fill="#1e293b" />
+    <circle cx="18" cy="-22" r="8" fill="#1e293b" />
+    <path d="M-20 4 Q0 24 20 4" fill="none" stroke="#ea580c" stroke-width="8" stroke-linecap="round" />
+    <circle cx="-32" cy="-6" r="7" fill="#fda4af" />
+    <circle cx="32" cy="-6" r="7" fill="#fda4af" />
+    <rect x="-54" y="64" width="108" height="24" rx="12" fill="#38bdf8" />
+  </g>
+
+  <!-- 상단 반짝이 별 -->
+  <path d="M402 74 L411 94 L432 97 L416 112 L420 133 L402 122 L384 133 L388 112 L372 97 L393 94 Z" fill="#facc15" stroke="#ffffff" stroke-width="4" />
+</svg>
